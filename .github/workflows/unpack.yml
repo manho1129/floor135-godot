@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reassemble and unpack
         run: |
-                cat part-* > game.zip
+          cat part-* > game.zip
           mkdir -p extracted && unzip -o game.zip -d extracted
           cp extracted/index.html extracted/index.js extracted/index.wasm extracted/index.pck extracted/index.png extracted/index.icon.png extracted/index.apple-touch-icon.png extracted/index.audio.worklet.js extracted/index.audio.position.worklet.js .
           touch .nojekyll
