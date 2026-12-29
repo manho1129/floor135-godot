@@ -12,7 +12,8 @@ jobs:
         run: |
           cat part-* > game.zip
           mkdir -p extracted && unzip -o game.zip -d extracted
-          cp extracted/index.html extracted/index.js extracted/index.wasm extracted/index.pck extracted/index.png extracted/index.icon.png extracted/index.apple-touch-icon.png extracted/index.audio.worklet.js extracted/index.audio.position.worklet.js .
+          if [ -d extracted/floor135-godot-web ]; then SRC=extracted/floor135-godot-web; else SRC=extracted; fi
+          cp "$SRC"/index.html "$SRC"/index.js "$SRC"/index.wasm "$SRC"/index.pck "$SRC"/index.png "$SRC"/index.icon.png "$SRC"/index.apple-touch-icon.png "$SRC"/index.audio.worklet.js "$SRC"/index.audio.position.worklet.js .
           touch .nojekyll
           rm -rf extracted game.zip
       - name: Commit site files
